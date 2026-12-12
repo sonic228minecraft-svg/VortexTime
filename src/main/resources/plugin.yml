@@ -1,0 +1,36 @@
+name: VortexTime
+version: '1.0'
+main: ru.vortex.vortextime.VortexTimePlugin
+api-version: '1.16'
+author: VortexTime
+description: Anarchy plugin - ore protection, mystic airdrop, off-hand talismans and buyer shop
+softdepend: [Vault]
+
+commands:
+  vortex:
+    description: Main VortexTime command (ore protection management)
+    usage: /<command> help
+    aliases: [vt]
+  buyer:
+    description: Open the VortexTime buyer shop
+    usage: /<command> [balance]
+  mystic:
+    description: Mystic airdrop chest controls
+    usage: /<command> [spawn|cancel|info]
+  talisman:
+    description: Give off-hand talismans and spheres
+    usage: /<command> give <player> <berserk|titan|phantom>
+
+permissions:
+  vortextime.admin:
+    description: Full access to all VortexTime administration commands
+    default: op
+    children:
+      vortextime.use: true
+      vortextime.bypass: true
+  vortextime.use:
+    description: Use /buyer, /mystic status and trust management
+    default: true
+  vortextime.bypass:
+    description: Bypass ore protection regions
+    default: op
